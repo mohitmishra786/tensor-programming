@@ -1,5 +1,5 @@
-/* The first edition changed the weights of a layer before it used them
-   for the gradient of the layer below. */
+/* A mistake that is easy to make: the weights of a layer change before
+   they are used for the gradient of the layer below. */
 #include "../numeric.h"
 #include "isa.h"
 

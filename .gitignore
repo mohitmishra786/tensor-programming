@@ -85,7 +85,7 @@ node_modules
 .bundle
 .sass-cache
 
-# Python and the second edition
+# Python and the build
 __pycache__/
 build/
 models/
