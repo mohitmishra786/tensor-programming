@@ -1,0 +1,21 @@
+# cpu: INTEL(R) XEON(R) PLATINUM 8573C
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 2097152 bytes
+# L3: 272629760 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 28ba7d7ed41a2a2a00ea346941e5293f370af0c6
+# date: 2026-12-24
+# lanes: 8
+accumulators,ns_per_element,q1,q3,min
+plain C,0.57417,0.55829,0.58957,0.55820
+1 separate,0.10482,0.10368,0.11233,0.10234
+1,0.14388,0.14383,0.15229,0.14378
+2,0.07477,0.07475,0.07916,0.07473
+4,0.04051,0.04048,0.04280,0.04042
+8,0.02796,0.02781,0.02933,0.02770
+12,0.02848,0.02838,0.03010,0.02830
+cycle,0.28726,0.27839,0.28839,0.27837

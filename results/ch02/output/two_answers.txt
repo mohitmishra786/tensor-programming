@@ -1,0 +1,4 @@
+first to last   -24.52646255
+last to first   -24.52646637
+eight sums      -24.52646255
+in double       -24.52646636

@@ -1,0 +1,6 @@
+AddressSanitizer: heap-buffer-overflow
+READ of size 4
+  #0 tn_kernel_c code/common/matmul_packed.c:64
+  #1 multiply_bad code/ch05/breaks/edge_write.c:14
+  #2 main code/ch05/breaks/edge_write.c:49
+0 bytes after 96-byte region

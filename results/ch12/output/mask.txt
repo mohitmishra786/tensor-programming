@@ -1,0 +1,3 @@
+token              0      1      2      3      4
+right mask      same   same   same   same    new
+one too far     same   same   same    new    new

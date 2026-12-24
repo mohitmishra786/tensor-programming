@@ -1,0 +1,4 @@
+                     mean error  typical size
+shift each product       -500.7         500.8
+round each product          1.4           9.6
+round the sum              -0.0           0.3

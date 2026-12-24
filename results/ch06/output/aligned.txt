@@ -1,0 +1,2 @@
+from x + 0: 0 to 23
+stopped by SIGSEGV

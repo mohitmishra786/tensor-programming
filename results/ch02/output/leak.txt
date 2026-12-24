@@ -1,0 +1,6 @@
+LeakSanitizer: detected memory leaks
+Direct leak of 48 byte(s)
+  #1 tn_create code/common/tensor.c:50
+  #2 zeros code/ch02/breaks/planted.c:8
+  #3 forgotten code/ch02/breaks/planted.c:77
+  #4 main code/ch02/breaks/planted.c:94

@@ -1,0 +1,3 @@
+2983 of 4096 elements differ
+plain C kernel: c[0][0] = -1.71113133, error at most 0.043 of the bound
+vector kernel: c[0][0] = -1.7111311, error at most 0.043 of the bound

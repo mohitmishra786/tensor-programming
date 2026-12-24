@@ -1,0 +1,3 @@
+MemorySanitizer: use-of-uninitialized-value
+  #0 not_set code/ch02/breaks/planted.c:56:9
+  #1 main code/ch02/breaks/planted.c:94:13

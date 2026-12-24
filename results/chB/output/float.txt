@@ -1,0 +1,3 @@
+points       300
+right        295
+stack        128 bytes

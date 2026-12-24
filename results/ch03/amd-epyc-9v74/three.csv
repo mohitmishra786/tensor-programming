@@ -1,0 +1,15 @@
+# cpu: AMD EPYC 9V74 80-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 61e2acafae5c89ec8c09e259d95e8add7371df2f
+# date: 2026-12-24
+way,median_ms,q1,q3,min
+first pass,10.8431,10.8224,10.8539,10.8022
+second pass,1.7183,1.7125,1.7213,1.7103
+result not used,0.0000,0.0000,0.0000,0.0000

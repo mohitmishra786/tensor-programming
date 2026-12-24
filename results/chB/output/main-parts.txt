@@ -1,0 +1,16 @@
+1200 t points
+824 t network
+300 t labels
+252 T main
+244 T small_run
+96 T reset
+80 b memory
+64 t table
+54 T small_silu
+52 T put_hex
+48 T put_number
+40 T stack_used
+28 T small_dot
+20 t fault
+20 T stop
+8 T put

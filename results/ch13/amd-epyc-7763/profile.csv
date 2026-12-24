@@ -1,0 +1,48 @@
+# cpu: AMD EPYC 7763 64-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 524288 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: a9ac98296cf16cedaf1c460bd4242b1aaac0e59c
+# date: 2026-12-24
+stage,percent,function
+3,69.96,tn_packed_loops
+3,24.08,tn_kernel_avx2
+3,2.13,tn_dot_avx2
+3,1.62,tn_axpy_avx2
+3,0.74,__memset_avx2_unaligned_erms
+3,0.20,main
+3,0.16,tn_largest
+3,0.13,tn_attention
+3,0.08,tn_exp_avx2
+3,0.06,0xffffffffba761f10
+3,0.04,tn_dot
+3,0.04,tn_rms_norm
+4,86.34,tn_dot_avx2
+4,4.15,tn_axpy_avx2
+4,4.03,tn_matmul_rows.omp_outlined
+4,1.27,tn_dot
+4,0.46,tn_attention
+4,0.46,tn_largest
+4,0.28,__printf_buffer
+4,0.23,__memset_avx2_unaligned_erms
+4,0.20,__strchrnul_avx2
+4,0.16,0xffffffffba761f10
+4,0.16,tn_exp_avx2
+4,0.13,__kmpc_end_serialized_parallel
+6,40.12,dot_avx2
+6,35.14,tn_q8_matmul.omp_outlined
+6,5.71,tn_dot_avx2
+6,3.27,tn_axpy_avx2
+6,1.38,tn_q8_create
+6,1.31,tn_largest
+6,1.21,tn_attention
+6,0.90,__printf_buffer
+6,0.65,__memset_avx2_unaligned_erms
+6,0.58,__kmpc_end_serialized_parallel
+6,0.53,__strchrnul_avx2
+6,0.50,tn_exp_avx2

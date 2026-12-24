@@ -1,0 +1,19 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 28ba7d7ed41a2a2a00ea346941e5293f370af0c6
+# date: 2026-12-24
+way,ns_per_element,q1,q3,min
+dot plain C,1.06076,0.98774,1.08051,0.95518
+dot omp simd,0.06217,0.06152,0.07205,0.06120
+dot omp simd wide,0.06185,0.06131,0.06901,0.06109
+dot library,0.06087,0.06066,0.07010,0.06022
+axpy plain C,0.07400,0.06803,0.09169,0.06771
+axpy plain C wide,0.06782,0.06760,0.07357,0.06738
+axpy library,0.06814,0.06771,0.07379,0.06717

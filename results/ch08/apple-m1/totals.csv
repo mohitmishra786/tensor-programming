@@ -1,0 +1,36 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: 2e6cdcb9ed3905f684b5e2a758283b7991964958
+# date: 2026-12-24
+way,threads,ns_per_addition_and_thread,q1,q3,min
+"adjacent",1,1.0300,1.0223,1.0351,1.0172
+"64 bytes apart",1,1.0274,1.0223,1.0300,1.0172
+"128 bytes apart",1,1.0223,1.0223,1.0300,1.0173
+"local variable",1,1.0274,1.0223,1.0325,1.0147
+"reduction",1,1.0274,1.0223,1.0300,1.0147
+"atomic",1,4.6336,4.6133,4.6946,4.5903
+"own atomic, adjacent",1,4.6234,4.5929,4.6692,4.5802
+"own atomic, apart",1,4.6387,4.6031,4.6768,4.5904
+"adjacent",2,4.5573,3.6443,5.0150,2.5024
+"64 bytes apart",2,4.3284,4.1783,4.7836,3.1001
+"128 bytes apart",2,4.4734,3.1687,4.9744,2.2812
+"local variable",2,4.4377,3.6392,4.7861,2.9576
+"reduction",2,3.5553,1.9583,3.8884,1.6759
+"atomic",2,16.8203,15.8945,29.7750,10.2336
+"own atomic, adjacent",2,16.5990,16.3981,29.7495,12.7284
+"own atomic, apart",2,8.2957,7.9396,8.5195,5.9001
+"adjacent",3,4.5878,4.5115,5.3253,3.0746
+"64 bytes apart",3,4.5598,4.4174,5.2440,3.2526
+"128 bytes apart",3,4.5319,4.1249,4.9540,2.7898
+"local variable",3,4.7023,4.3970,4.9871,2.9933
+"reduction",3,3.5197,3.0568,3.8198,2.1387
+"atomic",3,44.5099,31.8705,55.3436,14.6611
+"own atomic, adjacent",3,45.4941,26.1561,47.7778,18.6462
+"own atomic, apart",3,9.1298,8.7128,10.3557,8.0847

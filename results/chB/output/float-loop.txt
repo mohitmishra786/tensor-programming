@@ -1,0 +1,19 @@
+stmdb   sp!, {r4, r5, r6, r7, r8, lr}
+mov     r7, r0
+mov     r8, r1
+mov     r6, r2
+movs    r5, #0
+movs    r4, #0
+cmp     r5, r6
+bne.n   <float_dot+0x18>
+mov     r0, r4
+ldmia.w sp!, {r4, r5, r6, r7, r8, pc}
+ldr.w   r1, [r8, r5, lsl #2]
+ldr.w   r0, [r7, r5, lsl #2]
+bl      <__aeabi_fmul>
+mov     r1, r0
+mov     r0, r4
+bl      <__addsf3>
+adds    r5, #1
+mov     r4, r0
+b.n     <float_dot+0xe>

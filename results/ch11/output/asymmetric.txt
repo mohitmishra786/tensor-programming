@@ -1,0 +1,5 @@
+range            scale   zero  largest error
+-1 to 1  int8   0.0079     -  0.0039
+         uint8  0.0078   127  0.0039
+ 0 to 1  int8   0.0079     -  0.0039
+         uint8  0.0039     0  0.0020

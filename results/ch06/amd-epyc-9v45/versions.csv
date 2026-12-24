@@ -1,0 +1,19 @@
+# cpu: AMD EPYC 9V45 96-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 28ba7d7ed41a2a2a00ea346941e5293f370af0c6
+# date: 2026-12-24
+way,ns_per_element,q1,q3,min
+dot plain C,0.43933,0.43880,0.43974,0.43831
+dot omp simd,0.06212,0.06199,0.06215,0.06189
+dot omp simd wide,0.02877,0.02872,0.02882,0.02869
+dot library,0.02887,0.02882,0.02890,0.02877
+axpy plain C,0.07389,0.07376,0.07423,0.07370
+axpy plain C wide,0.03591,0.03586,0.03594,0.03573
+axpy library,0.03383,0.03380,0.03391,0.03377

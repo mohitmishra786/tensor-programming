@@ -1,0 +1,5 @@
+AddressSanitizer: heap-buffer-overflow
+READ of size 32
+  #0 dot code/ch06/breaks/over_read.c:13:13
+  #1 main code/ch06/breaks/over_read.c:26:20
+11 bytes after 52-byte region

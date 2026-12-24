@@ -1,0 +1,19 @@
+# cpu: Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 262144 bytes
+# L3: 12582912 bytes
+# os: macOS 15.8.3, x86_64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 28ba7d7ed41a2a2a00ea346941e5293f370af0c6
+# date: 2026-12-24
+way,ns_per_element,q1,q3,min
+dot plain C,1.00493,1.00130,1.02759,0.99449
+dot omp simd,0.12723,0.12537,0.13467,0.12405
+dot omp simd wide,0.04815,0.04427,0.06256,0.04412
+dot library,0.04808,0.03630,0.05534,0.03588
+axpy plain C,0.18335,0.15949,0.19695,0.15769
+axpy plain C wide,0.05037,0.04871,0.05723,0.04861
+axpy library,0.04991,0.04865,0.05903,0.04846

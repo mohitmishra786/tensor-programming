@@ -1,0 +1,3 @@
+x * x           0.0100000007
+x * x - square  0
+the same, fused -4.09782e-10

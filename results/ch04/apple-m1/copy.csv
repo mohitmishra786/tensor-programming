@@ -1,0 +1,18 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 50c757ab6e59050c60f0d14fc95e61aea95ec064
+# date: 2026-12-24
+n,source,median,q1,q3,min
+1000,as it is,0.0994,0.0968,0.1067,0.0937
+1000,transposed,0.3959,0.3792,0.4293,0.3601
+1024,as it is,0.1158,0.1009,0.1235,0.0968
+1024,transposed,1.5388,1.4923,1.5624,1.4599
+1040,as it is,0.1009,0.0987,0.1061,0.0947
+1040,transposed,0.4207,0.4028,0.4392,0.3855

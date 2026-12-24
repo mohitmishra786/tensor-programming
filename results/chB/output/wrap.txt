@@ -1,0 +1,2 @@
+cut to 32 bits    -25536.00000
+saturated          32767.99998

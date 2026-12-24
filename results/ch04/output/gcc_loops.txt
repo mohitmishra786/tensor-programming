@@ -1,0 +1,2 @@
+orders.c:18:1: optimized: applying unroll and jam with factor 2
+orders.c:20:1: optimized: applying unroll and jam with factor 2

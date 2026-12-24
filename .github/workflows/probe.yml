@@ -1,0 +1,56 @@
+# Records which CPUs the GitHub runners really have. The summary is kept by
+# hand in results/machines.md. Runs on demand.
+name: probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+        sample: [1, 2, 3, 4]
+        include:
+          # The x86-64 Linux pool mixes CPU models, so sample it more often.
+          - { os: ubuntu-24.04, sample: 5 }
+          - { os: ubuntu-24.04, sample: 6 }
+          - { os: ubuntu-24.04, sample: 7 }
+          - { os: ubuntu-24.04, sample: 8 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Machine header
+        run: tools/machine.sh cc none
+      - name: CPU features
+        run: |
+          uname -a
+          if [ "$(uname)" = Darwin ]; then
+            sysctl hw.ncpu hw.pagesize hw.memsize
+            sysctl hw.optional 2>/dev/null || true
+            sysctl hw 2>/dev/null | grep -i -E 'cache|perflevel' || true
+            sysctl machdep.cpu 2>/dev/null | grep -i -E 'features|brand' || true
+          else
+            lscpu
+            lscpu -C
+            getconf PAGESIZE
+            cat /sys/kernel/mm/transparent_hugepage/enabled
+          fi
+      - name: Compilers
+        run: |
+          gcc --version | head -1
+          clang --version | head -1
+      - name: Hardware counters
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq "linux-tools-$(uname -r)" || sudo apt-get install -y -qq linux-tools-generic
+          sudo sysctl kernel.perf_event_paranoid=-1
+          perf stat -e cycles:u,instructions:u -- ls >/dev/null || echo "perf stat failed"
+          perf stat -e L1-dcache-load-misses:u,l2d_cache_refill:u,dTLB-load-misses:u -- ls >/dev/null || echo "cache events failed"
+          perf stat -e cache-misses:u,cache-references:u -- ls >/dev/null || echo "generic cache events failed"

@@ -1,0 +1,5 @@
+AddressSanitizer: heap-use-after-free
+READ of size 4
+  #0 tn_print code/common/print.c:25
+  #1 main code/ch01/breaks/dangling.c:34
+0 bytes inside of 48-byte region

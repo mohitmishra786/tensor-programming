@@ -1,0 +1,24 @@
+# cpu: AMD EPYC 9V45 96-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 2cb554e204107e319b2514325281ece7aaadb194
+# date: 2026-12-24
+rows,way,ns_per_call,q1,q3,min
+1,edge,395.23,394.34,398.58,389.07
+1,rows,228.63,225.93,230.85,224.94
+2,edge,395.13,392.59,397.37,390.05
+2,rows,246.16,244.91,247.77,243.27
+3,edge,396.21,392.78,397.65,390.28
+3,rows,275.50,273.71,277.12,270.26
+4,edge,397.40,395.98,400.65,393.06
+4,rows,280.38,277.19,282.96,274.52
+5,edge,400.59,399.49,401.93,398.67
+5,rows,348.66,340.20,353.04,334.13
+6,edge,396.74,395.25,398.57,393.60
+6,rows,386.63,385.09,387.60,381.15

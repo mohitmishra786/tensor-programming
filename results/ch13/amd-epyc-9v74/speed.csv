@@ -1,0 +1,20 @@
+# cpu: AMD EPYC 9V74 80-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: a9ac98296cf16cedaf1c460bd4242b1aaac0e59c
+# date: 2026-12-24
+stage,ms,q1,q3,min,tokens_per_second
+"plain loops",10.9726,10.9280,11.0283,10.8320,91.1
+"loop order",3.4130,3.3613,3.5033,3.2803,293.0
+"packed, plain kernel",8.4003,8.3292,8.5356,8.1547,119.0
+"packed, vector kernel",7.9023,7.8604,7.9442,7.7624,126.5
+"not packed",1.5867,1.5526,1.7112,1.5042,630.2
+"threads",1.3512,1.3087,1.3989,1.2557,740.1
+"int8",0.7538,0.7401,0.7682,0.7194,1326.6
+"int8, threads",0.4678,0.4525,0.4838,0.4309,2137.7

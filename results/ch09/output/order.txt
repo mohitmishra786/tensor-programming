@@ -1,0 +1,6 @@
+A * B, CblasRowMajor        2   3
+                            4   7
+A * B, CblasColMajor        3   4
+                            4   6
+B * A, CblasRowMajor        3   4
+                            4   6

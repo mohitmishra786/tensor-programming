@@ -1,0 +1,19 @@
+# cpu: AMD EPYC 7763 64-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 524288 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 28ba7d7ed41a2a2a00ea346941e5293f370af0c6
+# date: 2026-12-24
+way,ns_per_element,q1,q3,min
+dot plain C,0.91092,0.91050,0.94893,0.91027
+dot omp simd,0.11616,0.11597,0.11621,0.11522
+dot omp simd wide,0.04235,0.04224,0.04247,0.04214
+dot library,0.04454,0.04443,0.04459,0.04438
+axpy plain C,0.09967,0.09961,0.09990,0.09909
+axpy plain C wide,0.04975,0.04965,0.04981,0.04957
+axpy library,0.05889,0.05860,0.05922,0.05823

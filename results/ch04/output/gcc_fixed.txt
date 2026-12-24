@@ -1,0 +1,1 @@
+fixed.c:15:27: optimized: loop vectorized using 16 byte vectors

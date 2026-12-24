@@ -1,0 +1,17 @@
+# cpu: Intel(R) Xeon(R) 6975P-C
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 2097152 bytes
+# L3: 503316480 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1018-aws, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp, OMP_PROC_BIND=spread OMP_PLACES=cores
+# commit: 2a93143efc04837969c14e3cef828746bf218c48
+# date: 2026-12-24
+# blas: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Cooperlake MAX_THREADS=64, kernel for Cooperlake
+n,same_as_ours,same_with_all_threads,our_error,its_error
+10,1.0000,1.0000,0.1076,0.1076
+100,0.9666,1.0000,0.0274,0.0274
+500,0.1084,0.2294,0.0068,0.0046
+1000,0.0956,0.2932,0.0020,0.0017

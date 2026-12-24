@@ -1,0 +1,2 @@
+AVX-512, 512 bits  tile 14 x 32   145 of 145 products right
+AMX, int8          tile 32 x 32   right

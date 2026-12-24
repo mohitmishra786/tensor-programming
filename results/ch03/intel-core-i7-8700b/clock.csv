@@ -1,0 +1,16 @@
+# cpu: Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 262144 bytes
+# L3: 12582912 bytes
+# os: macOS 15.8.3, x86_64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 61e2acafae5c89ec8c09e259d95e8add7371df2f
+# date: 2026-12-24
+clock,smallest_step_ns,median_step_ns,cost_ns
+CLOCK_MONOTONIC_RAW,48,51,50.4
+CLOCK_MONOTONIC,1000,1000,89.2
+CLOCK_REALTIME,768,1024,41.1
+clock(),1000,1000,757.9

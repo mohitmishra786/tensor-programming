@@ -1,0 +1,15 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 101e090da834d8ad42cd50e04be0fd4d16c6f15e
+# date: 2026-12-23
+# ns per multiply-add, 21 runs after one warm-up
+compiler,kernel,median,q1,q3,min
+clang,packed,0.0421,0.0421,0.0424,0.0421
+clang,in place,0.0422,0.0422,0.0424,0.0422

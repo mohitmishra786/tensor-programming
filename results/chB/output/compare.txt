@@ -1,0 +1,7 @@
+new points right with f32           295 of 300
+new points right with integers      295 of 300
+same class for the new points       300 of 300
+same class in the cells of the map 3583 of 3600
+largest |z| in the map               17.58
+weights and biases         -10.56 to  7.06
+factor of the first layer          0.08318

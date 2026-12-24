@@ -1,0 +1,29 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: 2a93143efc04837969c14e3cef828746bf218c48
+# date: 2026-12-24
+# blas: Accelerate
+n,way,us,q1,q3,min
+48,"one thread",12.5,11.8,15.0,11.8
+48,"threads in the library",35.7,35.5,35.8,12.6
+48,"threads around the library",45.7,45.2,47.7,37.1
+48,"both",45.0,31.0,53.6,17.9
+96,"one thread",98.2,90.9,109.7,88.7
+96,"threads in the library",258.4,254.4,266.2,187.9
+96,"threads around the library",146.3,139.3,169.1,131.8
+96,"both",180.5,132.3,193.2,93.2
+256,"one thread",1724.6,1632.0,2213.6,1602.8
+256,"threads in the library",2006.9,1866.8,3152.8,1155.8
+256,"threads around the library",1425.2,1138.3,1744.3,886.2
+256,"both",937.8,839.6,1012.6,710.5
+768,"one thread",66507.7,58919.1,84358.3,52153.6
+768,"threads in the library",45531.5,38409.2,52036.9,26288.1
+768,"threads around the library",38410.3,33490.5,43737.7,24616.9
+768,"both",34905.0,32087.3,40862.0,26527.4

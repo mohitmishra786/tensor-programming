@@ -1,0 +1,6 @@
+AddressSanitizer: heap-buffer-overflow
+WRITE of size 4
+  #0 ones code/ch02/breaks/planted.c:19
+  #1 past_the_end code/ch02/breaks/planted.c:37
+  #2 main code/ch02/breaks/planted.c:94
+0 bytes after 48-byte region

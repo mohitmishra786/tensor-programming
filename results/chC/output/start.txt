@@ -1,0 +1,5 @@
+loss after step                 0       10      100     1000
+steps of 0.01                 1.2     1.18     1.05    0.746
+steps of 1                    1.2    0.742    0.637    0.121
+steps of 100                  1.2     45.9     37.2     37.2
+steps of 1, from zeros        1.1      1.1      1.1      1.1

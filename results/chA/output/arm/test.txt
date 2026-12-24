@@ -1,0 +1,8 @@
+SVE, 128 bits      tile  8 x 12   145 of 145 products right
+SME, 128 bits      tile  4 x 4    145 of 145 products right
+SVE, 256 bits      tile  8 x 24   145 of 145 products right
+SME, 256 bits      tile  8 x 8    145 of 145 products right
+SVE, 512 bits      tile  8 x 48   145 of 145 products right
+SME, 512 bits      tile 16 x 16   145 of 145 products right
+SVE, 2048 bits     tile  8 x 192  145 of 145 products right
+SME, 2048 bits     tile 64 x 64   145 of 145 products right

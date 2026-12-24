@@ -1,0 +1,10 @@
+format     bits  next after 1    largest
+f32          32       1.2e-07    3.4e+38
+half         16       9.8e-04    65504
+bfloat16     16       7.8e-03    3.4e+38
+
+weights          error of w * x   worst row of w
+half               1.5e-04           1.9e-04
+bfloat16           1.2e-03           1.5e-03
+int8, row scale    4.0e-03           4.2e-03
+int8, one scale    6.6e-03           6.5e-02

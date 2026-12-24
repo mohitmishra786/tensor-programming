@@ -1,0 +1,22 @@
+# cpu: AMD EPYC 9V74 80-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 1048576 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: ba396f18196942599ed0274f7c0d596a3752af76
+# date: 2026-12-24
+what,n,ns_per_element,q1,q3,min
+"expf of the C library",4096,3.5697,3.5203,3.5874,3.5200
+"tn_exp, plain C",4096,1.1322,1.1296,1.1431,1.1282
+"tn_exp, vectors",4096,0.3524,0.3520,0.3527,0.3517
+"max",32000,0.0774,0.0774,0.0774,0.0773
+"exp",32000,0.4192,0.4191,0.4195,0.4187
+"sum",32000,0.8115,0.8115,0.8117,0.8114
+"scale",32000,0.0678,0.0678,0.0683,0.0678
+"softmax",32000,0.6905,0.6904,0.6908,0.6901
+"layer norm",768,1.2330,1.2329,1.2652,1.2329
+"RMS norm",768,0.1437,0.1435,0.1438,0.1433

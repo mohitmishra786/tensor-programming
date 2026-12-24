@@ -1,0 +1,17 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: 2a93143efc04837969c14e3cef828746bf218c48
+# date: 2026-12-24
+# blas: Accelerate
+n,same_as_ours,same_with_all_threads,our_error,its_error
+10,0.9600,1.0000,0.1076,0.1076
+100,0.1877,0.9672,0.0274,0.0201
+500,0.0852,0.9852,0.0097,0.0059
+1000,0.0596,0.9962,0.0025,0.0033

@@ -1,0 +1,21 @@
+# cpu: AMD EPYC 7763 64-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 524288 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 28ba7d7ed41a2a2a00ea346941e5293f370af0c6
+# date: 2026-12-24
+# lanes: 8
+accumulators,ns_per_element,q1,q3,min
+plain C,0.92749,0.92743,0.95308,0.92733
+1 separate,0.12589,0.12570,0.12615,0.12565
+1,0.16022,0.16022,0.16025,0.16022
+2,0.08388,0.08378,0.08398,0.08370
+4,0.04631,0.04628,0.04639,0.04621
+8,0.04446,0.04430,0.04456,0.04394
+12,0.04589,0.04568,0.04610,0.04550
+cycle,0.30830,0.30829,0.30928,0.30828

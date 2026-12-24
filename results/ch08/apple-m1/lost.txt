@@ -1,0 +1,17 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: 2e6cdcb9ed3905f684b5e2a758283b7991964958
+# date: 2026-12-24
+the sum of 1000000 ones, five times
+500000
+500000
+500000
+500000
+500000

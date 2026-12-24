@@ -1,0 +1,21 @@
+# cpu: AMD EPYC 7763 64-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 524288 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 447f6485d27fe9de184291f7f97147de0beb197f
+# date: 2026-12-24
+what,with,ns_per_multiply_add,q1,q3,min
+peak,"AVX2",0.01930,0.01930,0.01930,0.01930
+kernel,"AVX2",0.01962,0.01959,0.01967,0.01957
+product,"AVX2",0.02135,0.02117,0.02172,0.02108
+int8 k=64,"maddubs",0.06344,0.06338,0.06354,0.06320
+int8 k=128,"maddubs",0.03796,0.03766,0.03799,0.03741
+int8 k=256,"maddubs",0.02860,0.02851,0.02891,0.02840
+int8 k=512,"maddubs",0.02421,0.02417,0.02462,0.02412
+int8 k=1024,"maddubs",0.02341,0.02335,0.02377,0.02332
+int8 k=2048,"maddubs",0.02175,0.02170,0.02212,0.02159

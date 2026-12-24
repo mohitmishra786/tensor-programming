@@ -1,0 +1,9 @@
+instructions in one pass of the loop over p
+
+version               instructions  FMAs   floats in each  on the stack
+auto.c, clang                   24    12                8             0
+auto.c, gcc                     50    16                1             4
+arrays.c, clang                 24    12                8             0
+arrays.c, gcc                   37    12                8            12
+kernel_avx2.c, clang            24    12                8             0
+kernel_avx2.c, gcc              25    12                8             0

@@ -1,0 +1,6 @@
+points       300
+right        295
+checksum     e05f3846
+on the host  e05f3846
+arena        76 bytes
+stack        120 bytes

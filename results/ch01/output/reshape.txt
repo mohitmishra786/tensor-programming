@@ -1,0 +1,8 @@
+a, shape 3 4, stride 4 1
+  to 2 6: ok, stride 6 1
+  to 12: ok, stride 1
+
+a transposed, shape 4 3, stride 1 4
+  to 2 6: unsupported stride
+  to 12: unsupported stride
+  to 2 2 3: ok, stride 2 1 4

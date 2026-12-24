@@ -1,0 +1,60 @@
+# cpu: Intel(R) Xeon(R) 6975P-C
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 2097152 bytes
+# L3: 503316480 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1018-aws, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp, OMP_PROC_BIND=spread OMP_PLACES=cores
+# commit: 2e6cdcb9ed3905f684b5e2a758283b7991964958
+# date: 2026-12-24
+compiler,what,threads,ns,q1,q3,min
+clang,region,1,80.0,76.3,81.0,76.0
+clang,region,2,721.3,714.1,726.9,711.3
+clang,region,3,982.2,980.1,989.8,965.4
+clang,region,4,1095.2,1091.8,1110.7,1078.7
+clang,static loop,1,454.2,439.3,460.8,437.6
+clang,static loop,2,1082.7,1075.3,1097.7,1058.0
+clang,static loop,3,1378.4,1368.2,1385.3,1353.4
+clang,static loop,4,1518.3,1510.9,1531.7,1497.9
+clang,dynamic loop,1,1139.7,1126.9,1158.9,1108.4
+clang,dynamic loop,2,2973.4,2968.1,2978.3,2955.4
+clang,dynamic loop,3,3562.9,3541.7,3575.0,3525.1
+clang,dynamic loop,4,3855.4,3847.1,3879.5,3820.0
+clang,after a pause,1,11534.0,11179.0,11879.0,10929.0
+clang,after a pause,2,158966.0,147298.0,193200.0,49612.0
+clang,after a pause,3,173705.0,161118.0,193616.0,140300.0
+clang,after a pause,4,173710.0,159661.0,195529.0,45560.0
+clang,barrier,1,10.7,10.7,10.7,10.2
+clang,barrier,2,219.7,217.0,223.2,213.2
+clang,barrier,3,323.2,318.9,328.6,318.1
+clang,barrier,4,471.1,465.5,476.7,460.3
+clang,create and join,1,0.3,0.3,0.3,0.3
+clang,create and join,2,12206.9,11967.8,12442.1,11707.4
+clang,create and join,3,23973.3,22345.4,24624.1,21703.6
+clang,create and join,4,43769.3,43376.1,44397.5,42709.6
+gcc,region,1,184.7,184.0,186.4,183.6
+gcc,region,2,709.0,706.0,715.4,695.5
+gcc,region,3,768.9,762.5,782.2,753.9
+gcc,region,4,835.9,820.2,864.1,808.9
+gcc,static loop,1,194.9,194.6,203.1,193.3
+gcc,static loop,2,716.3,701.0,734.2,686.6
+gcc,static loop,3,834.1,824.7,846.6,810.4
+gcc,static loop,4,976.4,974.9,989.3,960.5
+gcc,dynamic loop,1,232.0,231.0,238.7,230.5
+gcc,dynamic loop,2,1045.3,1033.6,1067.9,1006.3
+gcc,dynamic loop,3,1390.8,1355.6,1404.9,1337.8
+gcc,dynamic loop,4,1372.9,1361.9,1389.8,1346.2
+gcc,after a pause,1,7790.0,7616.0,8685.0,7080.0
+gcc,after a pause,2,267322.0,193532.0,292352.0,47741.0
+gcc,after a pause,3,303821.0,152806.0,367397.0,49974.0
+gcc,after a pause,4,262646.0,173371.0,338283.0,57321.0
+gcc,barrier,1,116.3,116.1,116.6,116.0
+gcc,barrier,2,265.8,261.5,281.9,256.9
+gcc,barrier,3,315.4,314.7,323.1,312.6
+gcc,barrier,4,296.4,295.1,305.1,292.1
+gcc,create and join,1,0.6,0.6,2.2,0.6
+gcc,create and join,2,12296.0,12106.4,12415.2,11862.0
+gcc,create and join,3,22291.2,19840.5,25734.3,18901.1
+gcc,create and join,4,39734.2,38696.0,41891.1,36830.0

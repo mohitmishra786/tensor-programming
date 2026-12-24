@@ -1,0 +1,1 @@
+vector loops, plain C and AVX2: 0 failures

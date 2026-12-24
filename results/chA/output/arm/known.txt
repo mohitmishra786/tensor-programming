@@ -1,0 +1,8 @@
+SVE, 128 bits        96 of   96 numbers right
+SME, 128 bits        16 of   16 numbers right
+SVE, 256 bits       192 of  192 numbers right
+SME, 256 bits        64 of   64 numbers right
+SVE, 512 bits       384 of  384 numbers right
+SME, 512 bits       256 of  256 numbers right
+SVE, 2048 bits     1536 of 1536 numbers right
+SME, 2048 bits     4096 of 4096 numbers right

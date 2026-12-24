@@ -1,0 +1,7 @@
+                          shape         strides
+x, a row for each token   5 x 288        288 1
+q = x * Wq                5 x 288        288 1
+cut into heads            5 x 6 x 48     288 48 1
+heads first               6 x 5 x 48     48 288 1
+one head                  5 x 48         288 1
+scores of one head        5 x 5          5 1

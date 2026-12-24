@@ -1,0 +1,29 @@
+# cpu: AMD EPYC 7763 64-Core Processor
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 524288 bytes
+# L3: 33554432 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp, OMP_PROC_BIND=spread OMP_PLACES=cores
+# commit: 2a93143efc04837969c14e3cef828746bf218c48
+# date: 2026-12-24
+# blas: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Zen MAX_THREADS=64, kernel for Zen
+n,way,us,q1,q3,min
+48,"one thread",17.4,17.4,17.5,17.4
+48,"threads in the library",17.7,17.7,17.7,17.6
+48,"threads around the library",13.7,13.1,16.3,12.3
+48,"both",14.4,14.3,14.5,13.8
+96,"one thread",121.7,83.3,139.6,83.2
+96,"threads in the library",82.0,81.6,94.4,79.9
+96,"threads around the library",74.7,64.7,85.9,63.1
+96,"both",229.0,206.8,246.4,169.1
+256,"one thread",1480.4,1472.1,1486.1,1470.1
+256,"threads in the library",768.4,767.0,771.4,750.8
+256,"threads around the library",749.2,742.3,753.7,730.6
+256,"both",1096.9,1088.3,1110.7,1084.3
+768,"one thread",38571.9,38435.3,38710.1,38153.7
+768,"threads in the library",19109.9,19057.0,19144.6,18872.5
+768,"threads around the library",18817.6,18728.5,18905.3,18653.2
+768,"both",21821.7,21714.8,24189.6,18975.2

@@ -1,0 +1,86 @@
+# Runs the benchmarks of one or more chapters on every runner, and keeps
+# the files as artifacts. Results are read by a person and then committed
+# under results/. Start it by hand, for example with
+#   gh workflow run measure -f chapters=09
+name: measure
+on:
+  workflow_dispatch:
+    inputs:
+      chapters:
+        description: Two-digit numbers, separated by spaces. Empty means all.
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      chapters: ${{ steps.pick.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0 }
+      - id: pick
+        env:
+          CHAPTERS: ${{ inputs.chapters }}
+        run: |
+          sh tools/pick_benches.sh $CHAPTERS | tee -a "$GITHUB_OUTPUT"
+  measure:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.plan.outputs.chapters) }}
+        # The x86-64 Linux pool mixes CPU models, so take more samples.
+        machine:
+          - { os: ubuntu-24.04, sample: 1 }
+          - { os: ubuntu-24.04, sample: 2 }
+          - { os: ubuntu-24.04, sample: 3 }
+          - { os: ubuntu-24.04, sample: 4 }
+          - { os: ubuntu-24.04, sample: 5 }
+          - { os: ubuntu-24.04, sample: 6 }
+          - { os: ubuntu-24.04-arm, sample: 1 }
+          - { os: macos-15, sample: 1 }
+          - { os: macos-15-intel, sample: 1 }
+    runs-on: ${{ matrix.machine.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq valgrind "linux-tools-$(uname -r)"
+          sudo sysctl kernel.perf_event_paranoid=-1
+      - name: OpenMP for Clang, from chapter 8 on
+        if: matrix.chapter >= '08'
+        run: |
+          sh tools/install-openmp.sh
+          sh tools/openmp.sh clang require
+      - name: OpenBLAS, from chapter 9 on. macOS has Accelerate
+        if: matrix.chapter >= '09'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get install -y -qq libopenblas-dev
+          fi
+          sh tools/blas.sh clang require
+      - name: The model, for chapter 13
+        if: matrix.chapter == '13'
+        run: sh tools/fetch-model.sh
+      - run: rm -rf results
+      - name: Measure
+        run: make bench-ch${{ matrix.chapter }} CC=clang
+      - name: Assembly of the timed loops
+        run: |
+          mkdir -p results/asm
+          for f in build/common/*.o build/ch${{ matrix.chapter }}/bench/*; do
+            [ -f "$f" ] && objdump -d "$f" > "results/asm/$(basename "$f").txt"
+          done
+      - run: cat results/ch*/*/*.csv
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ch${{ matrix.chapter }}-${{ matrix.machine.os }}-${{ matrix.machine.sample }}
+          path: results/

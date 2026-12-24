@@ -1,0 +1,6 @@
+prompt                               new tokens   same
+Once upon a time                            100    100
+Lily and Ben went to the park               100    100
+The old dog was very                         95     95
+One day, a boy named Tom found a key        100    100
+It was raining, so                          100    100

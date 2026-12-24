@@ -1,0 +1,7 @@
+in double precision   1248.047523
+1 thread              1248.038940
+2 threads             1248.040283
+3 threads             1248.039551
+4 threads             1248.057373
+
+products with 2 to 4 threads that equal the one of 1 thread: 3

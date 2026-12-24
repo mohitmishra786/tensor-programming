@@ -1,0 +1,5 @@
+AddressSanitizer: attempting double-free
+  #1 tn_free code/common/tensor.c:63
+  #2 free_twice code/ch01/breaks/dangling.c:25
+  #3 main code/ch01/breaks/dangling.c:36
+0 bytes inside of 48-byte region

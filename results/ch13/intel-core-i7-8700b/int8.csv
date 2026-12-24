@@ -1,0 +1,17 @@
+# cpu: Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 262144 bytes
+# L3: 12582912 bytes
+# os: macOS 15.8.3, x86_64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: a9ac98296cf16cedaf1c460bd4242b1aaac0e59c
+# date: 2026-12-24
+prompt,new,same_start,same_choice,lead_there,median_lead
+"Once upon a time",100,14,96,0.269,2.140
+"Lily and Ben went to the park",100,15,97,0.172,2.642
+"The old dog was very",95,0,92,0.063,1.581
+"One day, a boy named Tom found a key",100,65,99,0.172,2.410
+"It was raining, so",100,16,95,0.049,1.028

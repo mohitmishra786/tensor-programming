@@ -1,0 +1,44 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp, OMP_PROC_BIND=spread OMP_PLACES=cores
+# commit: 2e6cdcb9ed3905f684b5e2a758283b7991964958
+# date: 2026-12-24
+way,threads,ns_per_addition_and_thread,q1,q3,min
+"adjacent",1,0.6250,0.6245,0.6255,0.6235
+"64 bytes apart",1,0.6250,0.6245,0.6250,0.6235
+"128 bytes apart",1,0.6250,0.6245,0.6250,0.6235
+"local variable",1,0.6284,0.6274,0.6299,0.6260
+"reduction",1,0.6255,0.6250,0.6260,0.6245
+"atomic",1,6.2939,6.2925,6.2964,6.2896
+"own atomic, adjacent",1,6.3125,6.2920,6.3286,6.2617
+"own atomic, apart",1,6.3052,6.2969,6.3213,6.2563
+"adjacent",2,0.6992,0.6973,0.7012,0.6943
+"64 bytes apart",2,0.6997,0.6987,0.6997,0.6968
+"128 bytes apart",2,0.6968,0.6963,0.6968,0.6948
+"local variable",2,0.7139,0.7124,0.7168,0.7114
+"reduction",2,0.6768,0.6763,0.6812,0.6729
+"atomic",2,40.6050,40.1465,40.6582,39.9556
+"own atomic, adjacent",2,30.2812,30.2446,30.3921,30.1704
+"own atomic, apart",2,6.3892,6.3838,6.3994,6.3618
+"adjacent",3,0.7129,0.7095,0.7178,0.7061
+"64 bytes apart",3,0.7144,0.7114,0.7158,0.7051
+"128 bytes apart",3,0.7119,0.7104,0.7148,0.7065
+"local variable",3,0.7744,0.7607,0.7842,0.7412
+"reduction",3,0.6934,0.6904,0.6953,0.6880
+"atomic",3,69.8809,69.4209,70.5308,68.7827
+"own atomic, adjacent",3,49.4517,49.2944,49.8120,49.1670
+"own atomic, apart",3,6.4038,6.3975,6.4087,6.3931
+"adjacent",4,0.7354,0.7305,0.7373,0.7266
+"64 bytes apart",4,0.7280,0.7266,0.7300,0.7227
+"128 bytes apart",4,0.7290,0.7261,0.7310,0.7192
+"local variable",4,0.8262,0.8223,0.8301,0.8018
+"reduction",4,0.7031,0.7017,0.7046,0.6978
+"atomic",4,109.2373,108.7007,110.2134,107.2603
+"own atomic, adjacent",4,66.5640,66.3457,67.1533,66.1211
+"own atomic, apart",4,6.4375,6.4307,6.4971,6.4111

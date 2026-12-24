@@ -1,0 +1,7 @@
+case                      error  1e-6    relative  bound
+right                   3.8e-06  fail    pass      pass
+right, sum near zero    2.7e-13  pass    fail      pass
+
+wrong                   2.4e-02  fail    fail      fail
+wrong, small numbers    1.4e-09  pass    fail      fail
+wrong, 100000 terms     2.4e-02  fail    fail      pass

@@ -1,0 +1,8 @@
+A =
+    0    1    2
+    5    6    7
+
+lda = 5: C =    3   18
+lda = 3: C =    3   12
+ ** On entry to SGEMM  parameter number 10 had an illegal value
+lda = 2: C =   -1   -1

@@ -1,0 +1,83 @@
+# Builds and tests the code of every chapter on four machines.
+name: ci
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      chapters: ${{ steps.pick.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: pick
+        run: |
+          echo "chapters=$(sh tools/changed_chapters.sh all)" | tee -a "$GITHUB_OUTPUT"
+  code:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.plan.outputs.chapters) }}
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: An emulator for a processor without AVX
+        if: matrix.chapter == '06' && matrix.os == 'ubuntu-24.04'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-user
+      - name: OpenMP for Clang, from chapter 8 on
+        if: matrix.chapter >= '08'
+        run: |
+          sh tools/install-openmp.sh
+          [ "$RUNNER_OS" = macOS ] || sh tools/openmp.sh gcc require
+          sh tools/openmp.sh clang require
+      - name: OpenBLAS, from chapter 9 on. macOS has Accelerate
+        if: matrix.chapter >= '09'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get install -y -qq libopenblas-dev
+          fi
+          sh tools/blas.sh clang require
+      - name: The model, for chapter 13
+        if: matrix.chapter == '13'
+        run: sh tools/fetch-model.sh
+      - name: A cross compiler and an emulator, for appendix B
+        if: matrix.chapter == 'B' && runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+      - name: Emulators for wider vectors, for appendix A
+        if: matrix.chapter == 'A' && runner.os == 'Linux'
+        run: |
+          sh tools/fetch-emulators.sh
+          # Intel SDE watches the program like a debugger
+          sudo sysctl -q kernel.yama.ptrace_scope=0
+          # the older QEMU of Ubuntu, for a comparison in the text
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends qemu-user-static
+      - name: Tests and exercises, at -O0, at -O3 and under the sanitizers
+        run: |
+          make -j4 matrix CHAPTERS=${{ matrix.chapter }} \
+            MATRIX_CC="${{ runner.os == 'macOS' && 'clang' || 'gcc clang' }}"
+      - name: The output printed in the book is what the programs print
+        if: runner.os == 'Linux'
+        run: |
+          make -j4 outputs-ch${{ matrix.chapter }} CC=gcc OUT=build/output
+          diff -r results/ch${{ matrix.chapter }}/output build/output
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: failure() && runner.os == 'Linux'
+        with:
+          name: output-ch${{ matrix.chapter }}-${{ matrix.os }}
+          path: build/output

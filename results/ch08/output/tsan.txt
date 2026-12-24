@@ -1,0 +1,5 @@
+program                          GCC     Clang   Clang, Archer
+two loops, barrier              race      race               -
+two loops, nowait               race      race            race
+sum without reduction           race      race            race
+tn_matmul                                                    -

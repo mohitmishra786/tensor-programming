@@ -1,0 +1,3 @@
+                       error, w1
+right order             1.6e-07
+w2 changed too early    2.7e-01

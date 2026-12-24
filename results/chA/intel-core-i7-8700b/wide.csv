@@ -1,0 +1,21 @@
+# cpu: Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 32768 bytes
+# L2: 262144 bytes
+# L3: 12582912 bytes
+# os: macOS 15.8.3, x86_64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off
+# commit: 447f6485d27fe9de184291f7f97147de0beb197f
+# date: 2026-12-24
+what,with,ns_per_multiply_add,q1,q3,min
+peak,"AVX2",0.01752,0.01748,0.01756,0.01742
+kernel,"AVX2",0.01829,0.01821,0.01848,0.01809
+product,"AVX2",0.02677,0.02639,0.02760,0.02472
+int8 k=64,"maddubs",0.14471,0.13809,0.15972,0.11932
+int8 k=128,"maddubs",0.08255,0.06918,0.09235,0.06341
+int8 k=256,"maddubs",0.04164,0.03548,0.05763,0.03482
+int8 k=512,"maddubs",0.03782,0.02782,0.04750,0.02738
+int8 k=1024,"maddubs",0.03115,0.02624,0.03742,0.02547
+int8 k=2048,"maddubs",0.02544,0.02518,0.02575,0.02488

@@ -1,0 +1,32 @@
+# cpu: Neoverse-N2
+# cores: 4 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 65536 bytes
+# L2: 1048576 bytes
+# L3: 134217728 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure, aarch64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp, OMP_PROC_BIND=spread OMP_PLACES=cores
+# commit: 2e6cdcb9ed3905f684b5e2a758283b7991964958
+# date: 2026-12-24
+schedule,threads,us,q1,q3,min
+"static",1,574.9,569.4,577.1,563.7
+"static, 1",1,574.2,572.5,578.0,563.1
+"dynamic",1,575.1,568.1,577.4,565.4
+"dynamic, 64",1,576.5,572.1,579.1,563.5
+"guided",1,575.2,570.4,576.6,563.1
+"static",2,422.3,421.0,428.8,414.6
+"static, 1",2,1212.1,1209.4,1215.5,1205.7
+"dynamic",2,1329.1,1327.0,1330.0,1323.2
+"dynamic, 64",2,317.4,316.9,318.2,316.4
+"guided",2,305.7,304.0,306.8,303.4
+"static",3,327.4,314.2,328.8,308.3
+"static, 1",3,820.6,819.4,822.7,816.4
+"dynamic",3,909.6,908.2,911.7,906.1
+"dynamic, 64",3,216.1,214.8,216.8,212.8
+"guided",3,206.5,205.3,207.6,204.9
+"static",4,248.5,244.3,255.0,242.1
+"static, 1",4,616.1,614.7,618.3,611.0
+"dynamic",4,683.3,682.4,684.7,680.1
+"dynamic, 64",4,164.3,164.1,164.9,162.5
+"guided",4,159.0,158.5,159.9,157.7

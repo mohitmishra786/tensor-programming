@@ -1,0 +1,11 @@
+a row of 3: strides 0 and 1
+    1    2    3
+    1    2    3
+
+a column of 2: strides 1 and 0
+   10   10   10
+   20   20   20
+
+a single number: strides 0 and 0
+    7    7    7
+    7    7    7

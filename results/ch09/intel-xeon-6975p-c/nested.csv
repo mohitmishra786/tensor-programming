@@ -1,0 +1,29 @@
+# cpu: Intel(R) Xeon(R) 6975P-C
+# cores: 2 physical, 4 logical
+# cache line: 64 bytes
+# L1d: 49152 bytes
+# L2: 2097152 bytes
+# L3: 503316480 bytes
+# os: Ubuntu 24.04.5 LTS, Linux 7.0.0-1018-aws, x86_64
+# compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp, OMP_PROC_BIND=spread OMP_PLACES=cores
+# commit: 2a93143efc04837969c14e3cef828746bf218c48
+# date: 2026-12-24
+# blas: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Cooperlake MAX_THREADS=64, kernel for Cooperlake
+n,way,us,q1,q3,min
+48,"one thread",5.3,5.2,6.0,5.2
+48,"threads in the library",5.3,5.2,5.9,5.2
+48,"threads around the library",20.0,19.9,20.6,19.7
+48,"both",4.6,4.5,4.7,4.4
+96,"one thread",33.8,33.3,34.1,33.0
+96,"threads in the library",32.6,32.4,33.1,32.0
+96,"threads around the library",18.7,18.6,18.9,18.4
+96,"both",21.1,19.1,21.3,18.6
+256,"one thread",711.7,703.9,732.8,677.2
+256,"threads in the library",398.3,394.6,406.5,390.5
+256,"threads around the library",385.3,382.6,400.5,369.9
+256,"both",604.2,590.3,619.2,565.6
+768,"one thread",18042.2,17994.8,18108.2,17921.0
+768,"threads in the library",9646.7,9608.2,9760.1,9483.5
+768,"threads around the library",9563.9,9501.6,9596.8,9485.0
+768,"both",12960.3,12670.6,13299.3,12479.6

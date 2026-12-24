@@ -1,0 +1,20 @@
+# cpu: Apple M1 (Virtual)
+# cores: 3 physical, 3 logical
+# cache line: 128 bytes
+# L1d: 131072 bytes
+# L2: 12582912 bytes
+# L3: unknown bytes
+# os: macOS 15.8.3, arm64
+# compiler: Apple clang version 17.0.0 (clang-1700.0.13.5)
+# flags: -O3 -std=c17 -ffp-contract=off -fopenmp
+# commit: a9ac98296cf16cedaf1c460bd4242b1aaac0e59c
+# date: 2026-12-24
+stage,ms,q1,q3,min,tokens_per_second
+"plain loops",10.6520,9.4983,11.3097,9.1431,93.9
+"loop order",2.0593,1.9402,2.2010,1.7599,485.6
+"packed, plain kernel",14.5557,13.3204,18.2223,12.3387,68.7
+"packed, vector kernel",11.6600,11.3143,12.2562,10.8447,85.8
+"not packed",1.7115,1.6485,1.8630,1.5932,584.3
+"threads",1.7523,1.6198,1.9570,1.4900,570.7
+"int8",0.6469,0.6136,0.7001,0.5867,1545.9
+"int8, threads",0.5852,0.5565,0.6462,0.5195,1708.9

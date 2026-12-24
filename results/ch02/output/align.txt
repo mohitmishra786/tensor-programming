@@ -1,0 +1,2 @@
+code/ch02/breaks/planted.c:71: runtime error: load of misaligned
+address for type 'const float', which requires 4 byte alignment
